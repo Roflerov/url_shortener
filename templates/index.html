@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сокращатель ссылок</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Заголовок -->
+        <header class="header">
+            <h1><i class="fas fa-link"></i> Сокращатель ссылок</h1>
+            <p>Создавайте короткие ссылки и управляйте ими</p>
+        </header>
+
+        <!-- Форма создания ссылки -->
+        <div class="card">
+            <h2><i class="fas fa-plus-circle"></i> Создать короткую ссылку</h2>
+            <div class="form-group">
+                <input type="text" id="originalUrl" placeholder="Введите длинный URL (например, https://example.com)">
+            </div>
+            <div class="form-group">
+                <input type="text" id="linkTitle" placeholder="Название ссылки (необязательно)">
+            </div>
+            <button id="createBtn" class="btn btn-primary">
+                <i class="fas fa-magic"></i> Создать короткую ссылку
+            </button>
+            <div id="result" class="result-container"></div>
+        </div>
+
+        <!-- История ссылок -->
+        <div class="card">
+            <h2><i class="fas fa-history"></i> История ссылок</h2>
+            <div id="loading" class="loading">
+                <i class="fas fa-spinner fa-spin"></i> Загрузка...
+            </div>
+            <div id="linksList" class="links-list">
+                <!-- Ссылки будут загружены сюда -->
+            </div>
+        </div>
+
+        <!-- Модальное окно для редактирования -->
+        <div id="editModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3><i class="fas fa-edit"></i> Редактировать название</h3>
+                <input type="text" id="editTitle" placeholder="Введите новое название">
+                <button id="saveEditBtn" class="btn btn-primary">Сохранить</button>
+                <button id="cancelEditBtn" class="btn btn-secondary">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
